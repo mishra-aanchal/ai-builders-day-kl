@@ -1,0 +1,10 @@
+version: 1
+name: eligibility-inactive
+slug: eligibility-inactive
+protocol: http
+port: 4521
+interceptRequests: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

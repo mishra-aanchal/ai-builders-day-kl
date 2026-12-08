@@ -1,0 +1,70 @@
+# Lints the Postman collections, then runs them against the gateway and the local stand-in.
+# Everything runs on the CI machine. Nothing is published anywhere.
+#
+# POSTMAN_API_KEY is optional. Collections that live in this repository lint and run without
+# signing in. Add the secret only if you want the run to fetch collections by id from Postman.
+name: Postman integration tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postman:
+    name: Collections (${{ matrix.engine }} stand-in)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [stub, postman]
+    env:
+      POSTMAN_API_KEY: ${{ secrets.POSTMAN_API_KEY }}
+      SIM_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install the Postman CLI
+        run: npm install -g postman-cli
+
+      - name: Sign in to Postman
+        if: env.POSTMAN_API_KEY != ''
+        run: postman login --with-api-key "$POSTMAN_API_KEY"
+
+      - name: Lint every collection
+        run: |
+          for dir in postman/collections/*/; do
+            [ -d "$dir" ] || continue
+            postman collection lint "${dir%/}" -f error
+          done
+
+      - name: Start the gateway and the stand-in
+        run: npm run up
+
+      - name: Run every collection, one folder per scenario
+        run: |
+          for dir in postman/collections/*/; do
+            [ -d "$dir" ] || continue
+            npm run postman:run -- --collection "${dir%/}" --engine "$SIM_ENGINE"
+          done
+
+      - name: Show the gateway log when something failed
+        if: failure()
+        run: cat .run/gateway.log || true
+
+      - name: Stop everything
+        if: always()
+        run: npm run down

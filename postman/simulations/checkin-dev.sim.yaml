@@ -1,0 +1,12 @@
+# Approved path: appointment 1 is scheduled and patient 101 has active coverage.
+# Serve it with: postman simulation run postman/simulations/checkin-dev.sim.yaml --port 4300
+
+simulation: checkin-dev
+routing: path
+mocks:
+  - name: appointments
+    routeKey: appointments
+    path: postman/mocks/appointments
+  - name: eligibility
+    routeKey: eligibility
+    path: postman/mocks/eligibility

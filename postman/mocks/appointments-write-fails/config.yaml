@@ -1,0 +1,10 @@
+version: 1
+name: appointments-write-fails
+slug: appointments-write-fails
+protocol: http
+port: 4514
+interceptRequests: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

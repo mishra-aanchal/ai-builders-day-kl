@@ -1,0 +1,16 @@
+{
+  "approved": "checkin-dev",
+  "denied": "checkin-denied",
+  "duplicate": "checkin-duplicate",
+  "slow eligibility": "checkin-slow",
+  "eligibility outage": "checkin-outage",
+  "bad id": "checkin-dev",
+  "no token": "checkin-dev",
+  "wrong method": "checkin-dev",
+  "unknown appointment": "checkin-dev",
+  "no coverage": "checkin-no-coverage",
+  "cancelled appointment": "checkin-illegal-transition",
+  "active status": "checkin-active",
+  "appointments outage": "checkin-appointments-outage",
+  "write fails": "checkin-write-fails"
+}

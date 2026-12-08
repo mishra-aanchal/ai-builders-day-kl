@@ -1,0 +1,17 @@
+# Bonus. Appointments service outage: every appointments call answers 503.
+# Serve it with: postman simulation run postman/simulations/checkin-appointments-outage.sim.yaml --port 4300
+
+simulation: checkin-appointments-outage
+routing: path
+mocks:
+  - name: appointments
+    routeKey: appointments
+    path: postman/mocks/appointments
+    scenarios:
+      - name: appointments-503
+        overrides:
+          conditions:
+            error: { status_code: 503 }
+  - name: eligibility
+    routeKey: eligibility
+    path: postman/mocks/eligibility

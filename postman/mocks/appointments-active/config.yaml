@@ -1,0 +1,10 @@
+version: 1
+name: appointments-active
+slug: appointments-active
+protocol: http
+port: 4513
+interceptRequests: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

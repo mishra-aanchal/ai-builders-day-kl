@@ -1,0 +1,17 @@
+# Slow eligibility: every eligibility call answers after 6500 ms (past the 5 s timeout).
+# Serve it with: postman simulation run postman/simulations/checkin-slow.sim.yaml --port 4300
+
+simulation: checkin-slow
+routing: path
+mocks:
+  - name: appointments
+    routeKey: appointments
+    path: postman/mocks/appointments
+  - name: eligibility
+    routeKey: eligibility
+    path: postman/mocks/eligibility
+    scenarios:
+      - name: eligibility-6500ms
+        overrides:
+          conditions:
+            latency: { delay_ms: 6500 }

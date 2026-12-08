@@ -1,0 +1,13 @@
+$kind: collection
+name: Healthcare gateway
+description: Baseline requests for the local gateway. Start it with npm run up.
+variables:
+  - key: baseUrl
+    value: 'http://localhost:4400'
+  - key: apiKey
+    value: demo-key
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{apiKey}}'

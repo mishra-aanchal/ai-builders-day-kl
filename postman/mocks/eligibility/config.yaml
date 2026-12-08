@@ -1,0 +1,10 @@
+version: 1
+name: eligibility
+slug: eligibility
+protocol: http
+port: 4520
+interceptRequests: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

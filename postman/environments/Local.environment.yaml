@@ -1,0 +1,8 @@
+name: Local
+values:
+  - key: baseUrl
+    value: 'http://localhost:4400'
+    description: Gateway address (npm run up)
+  - key: apiKey
+    value: demo-key
+    description: Local placeholder key, not a real credential
