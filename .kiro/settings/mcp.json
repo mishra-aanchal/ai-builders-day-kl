@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "postman": {
+      "url": "https://mcp.postman.com/minimal",
+      "disabled": false,
+      "autoApprove": ["getAuthenticatedUser", "getWorkspaces", "getWorkspace", "getCollections", "getCollection"]
+    }
+  }
+}

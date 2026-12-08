@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "block-keys",
+      "description": "Optional guard. Before any tool call, blocks it when the tool input contains a key-shaped string (Postman, OpenAI-style, GitHub, AWS, Slack, JWT or private key). It is a pattern check, not a secret scanner: it will not catch every secret. The placeholder demo-key is allowed.",
+      "trigger": "PreToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "node -e \"let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const re=/(?<![A-Za-z0-9])(PMAK-[A-Za-z0-9-]{20,}|sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|xox[abprs]-[A-Za-z0-9-]{10,}|eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,})|-----BEGIN [A-Z ]*PRIVATE KEY-----/;if(re.test(s)){console.error('Blocked by the block-keys hook: this tool input contains a key-shaped string. Use an environment variable or a {{vault:<id>}} reference instead.');process.exit(2)}})\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

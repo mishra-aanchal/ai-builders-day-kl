@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "keep-checks-fresh",
+      "description": "Optional. When the agent saves a TypeScript file under frontend/api/insurance, ask it to run the typecheck and the check-in checks and report the result (report only, so the hook cannot loop). File hooks fire on saves made by the agent, not on manual editor saves.",
+      "trigger": "PostFileSave",
+      "matcher": "frontend[/\\\\]api[/\\\\]insurance[/\\\\].*\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "A route file under frontend/api/insurance was just saved. If you already ran the checks in this turn, do nothing. Otherwise run `npm run typecheck`, then `npm run verify:checkin`, and report in a few lines which checks pass and which fail, with the hint printed for each failure. Only report: do not edit any file and do not run the checks a second time, because every save would trigger this hook again. A half-built route can fail while a task is still in progress; say so rather than treating it as a problem. If the check-in route file does not exist yet, say so and stop."
+      },
+      "enabled": false
+    }
+  ]
+}
