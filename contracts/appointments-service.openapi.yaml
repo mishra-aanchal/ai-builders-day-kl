@@ -1,0 +1,236 @@
+openapi: 3.1.0
+info:
+  title: Appointments service (local stand-in)
+  version: 1.0.0
+  summary: The appointments upstream the gateway reads and writes.
+  description: |
+    This file describes the appointments service as the gateway sees it. A local stand-in
+    serves it on your laptop. Two engines answer the same paths, so nothing below changes
+    when you switch engines.
+
+    - Stub (default): `npm run stub`, or `npm run up`.
+    - Postman simulation (optional): `npm run sim -- start <scenario> --engine postman`.
+
+    Base URL: the gateway reads it from the `APPOINTMENTS_API_URL` environment variable.
+    The local value is `http://localhost:4300/appointments`. Paths below are appended to it,
+    so the full URL of the first operation is
+    `http://localhost:4300/appointments/api/appointments/1`.
+
+    Only appointment `1` exists. It belongs to patient `101`. Every other id answers `404`.
+    State is held in memory: a `PATCH` is visible to the next `GET` until you switch scenario
+    (switching resets the state).
+
+    The status the appointment starts with depends on the scenario that is running:
+    `checkin-duplicate` starts it as `checked-in`, `checkin-illegal-transition` as
+    `cancelled`, `checkin-active` as `active`, and every other scenario as `scheduled`.
+
+    Any request this stand-in does not model, such as a different method on these paths or a
+    path that is not listed here, answers `501 not_implemented`. It never answers `404` for
+    those, so a wiring mistake is not mistaken for "appointment not found".
+
+    Failure scenarios: under `checkin-appointments-outage` the `GET` answers `503`, and under
+    `checkin-write-fails` the `PATCH` answers `503` with
+    `{"error":{"code":"service_unavailable"}}`. Callers must always set their own timeout and
+    must never retry a write.
+security: []
+servers:
+  - url: http://localhost:4300/appointments
+    description: Local stand-in (stub or Postman simulation). Same base URL for both engines.
+tags:
+  - name: Appointments
+    description: Read and update one appointment.
+paths:
+  /api/appointments/{id}:
+    parameters:
+      - $ref: "#/components/parameters/AppointmentId"
+    get:
+      tags: [Appointments]
+      operationId: getAppointment
+      summary: Read an appointment
+      description: |
+        Returns the appointment as a bare object (no wrapper). Unknown ids answer `404`.
+      responses:
+        "200":
+          description: The appointment.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Appointment"
+              examples:
+                scheduled:
+                  summary: Appointment 1 as it starts under checkin-dev
+                  value:
+                    id: 1
+                    patient_id: 101
+                    provider_id: 7
+                    status: scheduled
+                    scheduled_at: "2030-12-12T09:00:00Z"
+                    reason: Annual physical
+                checkedIn:
+                  summary: Appointment 1 under checkin-duplicate
+                  value:
+                    id: 1
+                    patient_id: 101
+                    provider_id: 7
+                    status: checked-in
+                    scheduled_at: "2030-12-12T09:00:00Z"
+                    reason: Annual physical
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "501":
+          $ref: "#/components/responses/NotImplemented"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+    patch:
+      tags: [Appointments]
+      operationId: updateAppointment
+      summary: Change the status of an appointment
+      description: |
+        Sets the appointment status and returns the updated appointment as a bare object.
+        The change is kept in memory, so the next `GET` shows it. Unknown ids answer `404`.
+
+        Valid statuses are `scheduled`, `active`, `checked-in`, `cancelled` and `completed`.
+        Sending a value outside that list is outside this contract.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AppointmentUpdate"
+            examples:
+              checkIn:
+                summary: Check the patient in
+                value:
+                  status: checked-in
+      responses:
+        "200":
+          description: The updated appointment.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Appointment"
+              examples:
+                checkedIn:
+                  summary: Appointment 1 after the check-in write
+                  value:
+                    id: 1
+                    patient_id: 101
+                    provider_id: 7
+                    status: checked-in
+                    scheduled_at: "2030-12-12T09:00:00Z"
+                    reason: Annual physical
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "501":
+          $ref: "#/components/responses/NotImplemented"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+components:
+  parameters:
+    AppointmentId:
+      name: id
+      in: path
+      required: true
+      description: Appointment id. Only `1` exists in the stand-in.
+      schema:
+        type: integer
+        minimum: 1
+        examples: [1]
+  schemas:
+    AppointmentStatus:
+      type: string
+      description: |
+        Lifecycle state of an appointment. The gateway checks in only from `active` or
+        `scheduled`. `checked-in` is the state the check-in sets.
+      enum:
+        - scheduled
+        - active
+        - checked-in
+        - cancelled
+        - completed
+    Appointment:
+      type: object
+      required: [id, patient_id, provider_id, status, scheduled_at, reason]
+      properties:
+        id:
+          type: integer
+          examples: [1]
+        patient_id:
+          type: integer
+          description: The patient to look up in the eligibility service.
+          examples: [101]
+        provider_id:
+          type: integer
+          examples: [7]
+        status:
+          $ref: "#/components/schemas/AppointmentStatus"
+        scheduled_at:
+          type: string
+          format: date-time
+          examples: ["2030-12-12T09:00:00Z"]
+        reason:
+          type: string
+          examples: [Annual physical]
+    AppointmentUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          $ref: "#/components/schemas/AppointmentStatus"
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code]
+          properties:
+            code:
+              type: string
+              description: |
+                `not_found` for an unknown appointment, `not_implemented` for anything the
+                stand-in does not model, `service_unavailable` for an injected outage.
+              enum: [not_found, not_implemented, service_unavailable]
+            message:
+              type: string
+              description: Human readable. Absent on an injected `service_unavailable`.
+  responses:
+    NotFound:
+      description: No appointment with that id. Only id `1` exists.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            unknownId:
+              value:
+                error:
+                  code: not_found
+                  message: Appointment 999 not found
+    NotImplemented:
+      description: |
+        The stand-in does not model this request (another method, or a path that is not in
+        this file). Always `501`, never `404`.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            notModeled:
+              value:
+                error:
+                  code: not_implemented
+                  message: DELETE /api/appointments/1 is not implemented by this stand-in
+    ServiceUnavailable:
+      description: |
+        Injected failure. Only the `checkin-appointments-outage` scenario (on `GET`) and the
+        `checkin-write-fails` scenario (on `PATCH`) answer this.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            outage:
+              value:
+                error:
+                  code: service_unavailable

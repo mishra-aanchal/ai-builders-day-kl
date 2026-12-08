@@ -1,0 +1,197 @@
+openapi: 3.1.0
+info:
+  title: Eligibility service (local stand-in)
+  version: 1.0.0
+  summary: The eligibility upstream the gateway reads to decide whether coverage is active.
+  description: |
+    This file describes the eligibility service as the gateway sees it. A local stand-in
+    serves it on your laptop. Two engines answer the same paths, so nothing below changes
+    when you switch engines.
+
+    - Stub (default): `npm run stub`, or `npm run up`.
+    - Postman simulation (optional): `npm run sim -- start <scenario> --engine postman`.
+
+    Base URL: the gateway reads it from the `ELIGIBILITY_API_URL` environment variable.
+    The local value is `http://localhost:4300/eligibility`. Paths below are appended to it,
+    so the full URL of the one operation is
+    `http://localhost:4300/eligibility/api/eligibility?patient_id=101`.
+
+    Only patient `101` has records. Any other patient answers `200` with an empty `data`
+    list, which is how "no eligibility record" looks.
+
+    Only a record with status `active` counts as covered. `inactive`, `expired` and
+    `terminated` are all "not covered".
+
+    Any request this stand-in does not model, such as a different method or a path that is
+    not listed here, answers `501 not_implemented`. It never answers `404` for those, so a
+    wiring mistake is not mistaken for "not found".
+
+    Scenario behavior callers must plan for:
+
+    - `checkin-denied`: patient `101` has one record with status `inactive` and an end date
+      in the past.
+    - `checkin-no-coverage`: `data` is an empty list.
+    - `checkin-outage`: the call answers `503` with `{"error":{"code":"service_unavailable"}}`.
+    - `checkin-slow`: the call answers with an active record after 6500 ms. Callers must set
+      their own timeout (the gateway uses 5000 ms) and must not wait for the late answer.
+    - every other scenario: one record with status `active`.
+security: []
+servers:
+  - url: http://localhost:4300/eligibility
+    description: Local stand-in (stub or Postman simulation). Same base URL for both engines.
+tags:
+  - name: Eligibility
+    description: Look up insurance eligibility for a patient.
+paths:
+  /api/eligibility:
+    get:
+      tags: [Eligibility]
+      operationId: getEligibility
+      summary: List eligibility records for a patient
+      description: |
+        Returns every eligibility record the service holds for the patient, wrapped in a
+        `data` list. A patient with no record gets `200` with `data: []`, not `404`.
+        A missing `patient_id` answers `400 bad_request`.
+      parameters:
+        - name: patient_id
+          in: query
+          required: true
+          description: Patient to look up. The appointment carries it as `patient_id`.
+          schema:
+            type: integer
+            minimum: 1
+            examples: [101]
+      responses:
+        "200":
+          description: The patient's eligibility records (possibly none).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EligibilityList"
+              examples:
+                active:
+                  summary: One active record (checkin-dev and most scenarios)
+                  value:
+                    data:
+                      - id: 5001
+                        patient_id: 101
+                        payer: Northwind Health
+                        plan: PPO Gold
+                        status: active
+                        effective_date: "2026-01-01"
+                        end_date: "2030-12-31"
+                inactive:
+                  summary: One inactive record with an end date in the past (checkin-denied)
+                  value:
+                    data:
+                      - id: 5001
+                        patient_id: 101
+                        payer: Northwind Health
+                        plan: PPO Gold
+                        status: inactive
+                        effective_date: "2024-07-01"
+                        end_date: "2025-06-30"
+                noRecord:
+                  summary: No record for the patient (checkin-no-coverage)
+                  value:
+                    data: []
+        "400":
+          description: The `patient_id` query parameter is missing.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                missingPatientId:
+                  value:
+                    error:
+                      code: bad_request
+                      message: patient_id is required
+        "501":
+          description: |
+            The stand-in does not model this request (another method, or a path that is not
+            in this file). Always `501`, never `404`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                notModeled:
+                  value:
+                    error:
+                      code: not_implemented
+                      message: POST /api/eligibility is not implemented by this stand-in
+        "503":
+          description: Injected failure. Only the `checkin-outage` scenario answers this.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                outage:
+                  value:
+                    error:
+                      code: service_unavailable
+components:
+  schemas:
+    EligibilityStatus:
+      type: string
+      description: |
+        Coverage state of one record. Only `active` counts as covered.
+      enum:
+        - active
+        - inactive
+        - expired
+        - terminated
+    EligibilityRecord:
+      type: object
+      required: [id, patient_id, payer, plan, status, effective_date, end_date]
+      properties:
+        id:
+          type: integer
+          examples: [5001]
+        patient_id:
+          type: integer
+          examples: [101]
+        payer:
+          type: string
+          examples: [Northwind Health]
+        plan:
+          type: string
+          examples: [PPO Gold]
+        status:
+          $ref: "#/components/schemas/EligibilityStatus"
+        effective_date:
+          type: string
+          format: date
+          examples: ["2026-01-01"]
+        end_date:
+          type: string
+          format: date
+          examples: ["2030-12-31"]
+    EligibilityList:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          description: Records for the patient. Empty when the patient has none.
+          items:
+            $ref: "#/components/schemas/EligibilityRecord"
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code]
+          properties:
+            code:
+              type: string
+              description: |
+                `bad_request` for a missing `patient_id`, `not_implemented` for anything the
+                stand-in does not model, `service_unavailable` for an injected outage.
+              enum: [bad_request, not_implemented, service_unavailable]
+            message:
+              type: string
+              description: Human readable. Absent on an injected `service_unavailable`.
