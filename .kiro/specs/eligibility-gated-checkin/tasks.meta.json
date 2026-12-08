@@ -1,0 +1,421 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1. Create the directory `frontend/api/insurance/appointments/[id]/` if it does not exist": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761207784
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761215012
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761259128
+      }
+    ],
+    "1.2. Create `frontend/api/insurance/appointments/[id]/check-in.ts` with the `withHandler` wrapper and the fixed import block (`../../../_lib/http`, `../../../_lib/auth`, `../../../_lib/upstream`, `../../../_lib/errors`)": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761207848
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761217662
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761261827
+      }
+    ],
+    "1.3. Add `requireMethod(req, [\"POST\"])` as the first statement inside the handler": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761207897
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761264313
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761284141
+      }
+    ],
+    "1.4. Add `requireApiKey(req)` as the second statement": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761207956
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761266640
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761286490
+      }
+    ],
+    "1.5. Add `const id = parseId(req.query.id)` as the third statement": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208007
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761269110
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761289123
+      }
+    ],
+    "2.1. Call `callUpstream(\"appointments\", \\`/api/appointments/${id}\\`, { timeoutMs: 5000 })` and assign the result": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208063
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761291859
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761307246
+      }
+    ],
+    "2.2. If `upstream.status === 404`, throw `new HttpError(404, \"not_found\", \\`Appointment ${id} not found\\`)`": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208116
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761310458
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761337581
+      }
+    ],
+    "2.3. If `!upstream.ok || !upstream.body`, throw `new HttpError(502, \"upstream_error\", \"appointments service sent an unexpected answer\", { upstream: \"appointments\" })`": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208197
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761313039
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761340222
+      }
+    ],
+    "2.4. Narrow the body type and check that `typeof body.patient_id === \"number\"` and `typeof body.status === \"string\"`; throw `502 upstream_error` with `upstream: \"appointments\"` if either check fails": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208248
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761315924
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761343001
+      }
+    ],
+    "3.1. If `body.status === \"checked-in\"`, respond `res.status(200).json({ appointment: body, already_checked_in: true })` and return immediately — no eligibility call, no PATCH, no further upstream call of any kind": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208296
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761346389
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761369411
+      }
+    ],
+    "3.2. If `body.status` is not `\"active\"` and not `\"scheduled\"`, throw `new HttpError(409, \"illegal_transition\", \\`Appointment ${id} cannot be checked in from status ${body.status}\\`)`": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208346
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761349341
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761375630
+      }
+    ],
+    "4.1. Call `callUpstream(\"eligibility\", \"/api/eligibility\", { query: { patient_id: body.patient_id }, timeoutMs: 5000 })` and assign the result": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208398
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761378800
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761395271
+      }
+    ],
+    "4.2. If `!eligibility.ok || !eligibility.body`, throw `new HttpError(502, \"upstream_error\", \"eligibility service sent an unexpected answer\", { upstream: \"eligibility\" })`": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208447
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761398775
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761429240
+      }
+    ],
+    "4.3. Check that `eligibility.body.data` is an array; throw `502 upstream_error` with `upstream: \"eligibility\"` if not": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208497
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761401450
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761733336
+      }
+    ],
+    "4.4. If `eligibility.body.data.length === 0`, throw `new HttpError(422, \"no_coverage\", \"No coverage record found for this patient\")`": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208546
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761404477
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761735918
+      }
+    ],
+    "4.5. If no element in `eligibility.body.data` has `status === \"active\"`, throw `new HttpError(422, \"coverage_inactive\", \"Patient coverage is not active\")`": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208599
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761407338
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761739065
+      }
+    ],
+    "5.1. Call `callUpstream(\"appointments\", \\`/api/appointments/${id}\\`, { method: \"PATCH\", body: { status: \"checked-in\" }, timeoutMs: 5000 })` and assign the result — no retry, no loop": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208647
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761742337
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761758720
+      }
+    ],
+    "5.2. If `!patch.ok || !patch.body`, throw `new HttpError(502, \"upstream_error\", \"appointments service failed to update the appointment\", { upstream: \"appointments\" })`": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208696
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761761908
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761781356
+      }
+    ],
+    "5.3. Respond `res.status(200).json({ appointment: patch.body, already_checked_in: false })`": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208749
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761764427
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761784145
+      }
+    ],
+    "6.1. Confirm by reading the file that: (a) the appointments GET happens before the eligibility GET, (b) the eligibility GET happens before the appointments PATCH, and (c) the `already_checked_in` early-return in task 3.1 is unreachable by any path that would issue a further upstream call": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208796
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761787864
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761803373
+      }
+    ],
+    "6.2. Run `npm run typecheck` and fix every reported error": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208847
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761806145
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761896031
+      }
+    ],
+    "6.3. Run `npm run verify:checkin` and confirm every `core` line passes; fix the route for any failing `core` line": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761208898
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761900006
+      },
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761941685
+      }
+    ],
+    "1. Create the route file skeleton": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761289177
+      }
+    ],
+    "2. Fetch and validate the appointment": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761343051
+      }
+    ],
+    "3. Apply appointment-state guards before calling eligibility": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761375700
+      }
+    ],
+    "4. Check eligibility": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761739198
+      }
+    ],
+    "5. Write the check-in status": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761784223
+      }
+    ],
+    "6. Verify call ordering and run checks": [
+      {
+        "executionId": "86a88e48-a612-4cad-bed5-edb1635a2f33",
+        "chatSessionId": "sess_95086aba-11b2-42ef-b6ff-60a76c2ee397",
+        "timestamp": 1796761941724
+      }
+    ]
+  }
+}
