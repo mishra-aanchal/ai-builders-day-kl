@@ -1,0 +1,30 @@
+{
+  "name": "healthcare-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local healthcare check-in gateway with stand-in upstream services, built live with Kiro and Postman.",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "gateway": "tsx watch --clear-screen=false --include \"frontend/api/**\" server/dev-server.ts",
+    "stub": "tsx stub/server.ts --scenario checkin-dev",
+    "sim": "node scripts/dev-sim.mjs",
+    "gw": "node scripts/dev-gateway.mjs",
+    "up": "node scripts/up.mjs",
+    "down": "node scripts/down.mjs",
+    "call": "node scripts/call.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "typecheck": "tsc --noEmit",
+    "verify:baseline": "tsx tests/run.ts baseline",
+    "verify:checkin": "tsx tests/run.ts checkin",
+    "test": "tsx tests/run.ts all --strict",
+    "postman:run": "node scripts/postman-run.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
